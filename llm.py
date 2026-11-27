@@ -53,13 +53,16 @@ import json
 
 
 def extract_questions(paper_text):
-    """Reads a question paper and returns a list of questions with their marks."""
+    """Reads a question paper and returns every sub-question with its own marks."""
     prompt = (
         "Below is the text of a university question paper. "
-        "List every question that a student must answer. "
+        "List EVERY sub-question separately, so 'Q5 a' and 'Q5 b' are two different items. "
+        "Never merge parts a, b or c into one item. "
+        "Give each item its own marks. If marks are shown only for the whole question, "
+        "divide them equally between its parts. If no marks are shown, use 10. "
+        "Remove tags like 'L2', 'CO3' or 'COS' from the question text. "
         "Return ONLY a JSON list, with no other text. "
-        'Each item must look like {"no": "1a", "question": "...", "marks": 5}. '
-        "If the marks are not shown, use 5. "
+        'Each item must look like {"no": "5a", "question": "...", "marks": 10}. '
         "Keep the question text exactly as written.\n\n"
         f"PAPER:\n{paper_text}"
     )
@@ -68,7 +71,7 @@ def extract_questions(paper_text):
         reply = client.chat.completions.create(
             model=MODEL,
             messages=[{"role": "user", "content": prompt}],
-            max_tokens=4000,
+            max_tokens=6000,
         )
         last_text = (reply.choices[0].message.content or "").strip()
         text = last_text.replace("```json", "").replace("```", "").strip()

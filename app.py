@@ -90,7 +90,7 @@ paper = st.sidebar.file_uploader("Upload a question paper (PDF)", type="pdf", ke
 if paper is not None and st.sidebar.button("Solve paper"):
     with st.spinner("Reading the question paper..."):
         paper_pages = extract_text_from_pdf(paper)
-        paper_text = "\n".join(p["text"] for p in paper_pages)[:8000]
+        paper_text = "\n".join(p["text"] for p in paper_pages)[:20000]
         questions = extract_questions(paper_text)
     
     st.header("Question paper solutions")
@@ -99,7 +99,7 @@ if paper is not None and st.sidebar.button("Solve paper"):
     for q in questions:
         marks = int(q.get("marks", 5))
         found = st.session_state["retriever"].search(q["question"], top_k=4)
-        with st.expander(f"Q{q['no']} ({marks} marks): {q['question'][:80]}"):
+        with st.expander(f"Q{q['no']} ({marks} marks): {q['question'][:110]}"):
             if found:
                 q_text = q["question"] if language == "English" else (
                     f"{q['question']}\n\n(Write the full answer in {language}.)"
