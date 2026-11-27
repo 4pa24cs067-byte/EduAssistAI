@@ -11,7 +11,7 @@ st.set_page_config(page_title="EduAssist AI", page_icon="🎓")
 
 st.title("🎓 EduAssist AI")
 st.caption("Generative AI Student Academic Assistant")
-
+st.caption("Answers are generated from your uploaded notes. Please verify them using the cited pages.")
 # Sidebar: upload and settings
 st.sidebar.header("1. Upload your notes")
 uploaded = st.sidebar.file_uploader("Choose a PDF", type="pdf")
